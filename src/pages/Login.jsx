@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Lock, Mail, ShieldCheck } from 'lucide-react';
+import { Home, Lock, Mail, ShieldCheck } from 'lucide-react';
 import heroImage from '../assets/dashboard-hero.png';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function Login({ onLogin, onShowRegister }) {
+function Login({ onHome, onLogin, onShowRegister }) {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -63,9 +63,15 @@ function Login({ onLogin, onShowRegister }) {
 
       <section className="login-panel" aria-label="Login form">
         <form className="login-card" onSubmit={handleSubmit}>
-          <div>
-            <p className="eyebrow">Welcome back</p>
-            <h2>Sign in</h2>
+          <div className="login-card-header">
+            <div>
+              <p className="eyebrow">Welcome back</p>
+              <h2>Sign in</h2>
+            </div>
+            <button type="button" className="auth-button" onClick={onHome}>
+              <Home size={16} />
+              Home
+            </button>
           </div>
 
           <label className={`form-field${errors.email ? ' has-error' : ''}`}>

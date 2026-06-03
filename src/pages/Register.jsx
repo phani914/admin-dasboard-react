@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Building2, Lock, Mail, ShieldCheck, User } from 'lucide-react';
+import { Building2, Home, Lock, Mail, ShieldCheck, User } from 'lucide-react';
 import heroImage from '../assets/dashboard-hero.png';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function Register({ onLogin, onShowLogin }) {
+function Register({ onHome, onLogin, onShowLogin }) {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -75,9 +75,15 @@ function Register({ onLogin, onShowLogin }) {
 
       <section className="login-panel" aria-label="Registration form">
         <form className="login-card" onSubmit={handleSubmit}>
-          <div>
-            <p className="eyebrow">Start now</p>
-            <h2>Create account</h2>
+          <div className="login-card-header">
+            <div>
+              <p className="eyebrow">Start now</p>
+              <h2>Create account</h2>
+            </div>
+            <button type="button" className="auth-button" onClick={onHome}>
+              <Home size={16} />
+              Home
+            </button>
           </div>
 
           <label className={`form-field${errors.name ? ' has-error' : ''}`}>

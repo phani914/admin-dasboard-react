@@ -12,19 +12,19 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { label: 'Dashboard', href: '/', icon: LayoutDashboard, active: true },
-  { label: 'Customers', href: '/', icon: Users },
-  { label: 'Analytics', href: '/', icon: Activity },
+  { label: 'Dashboard', page: 'dashboard', icon: LayoutDashboard },
+  { label: 'Customers', page: 'customers', icon: Users },
+  { label: 'Analytics', page: 'analytics', icon: Activity },
 ];
 
 const managementItems = [
-  { label: 'Orders', href: '/', icon: ShoppingCart },
-  { label: 'Products', href: '/', icon: Package },
-  { label: 'Reports', href: '/', icon: FileText },
-  { label: 'Settings', href: '/', icon: Settings },
+  { label: 'Orders', page: 'orders', icon: ShoppingCart },
+  { label: 'Products', page: 'products', icon: Package },
+  { label: 'Reports', page: 'reports', icon: FileText },
+  { label: 'Settings', page: 'settings', icon: Settings },
 ];
 
-function SidebarSection({ title, items, onNavigate }) {
+function SidebarSection({ activePage, title, items, onNavigate }) {
   return (
     <div className="sidebar-section">
       <p className="sidebar-section-title">{title}</p>
@@ -34,10 +34,13 @@ function SidebarSection({ title, items, onNavigate }) {
 
           return (
             <a
-              href={item.href}
-              className={`nav-item${item.active ? ' active' : ''}`}
+              href={`#${item.page}`}
+              className={`nav-item${activePage === item.page ? ' active' : ''}`}
               key={item.label}
-              onClick={onNavigate}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate(item.page);
+              }}
             >
               <Icon size={18} />
               {item.label}
@@ -49,10 +52,11 @@ function SidebarSection({ title, items, onNavigate }) {
   );
 }
 
-function Navbar() {
+function Navbar({ activePage, onNavigate }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const closeMenu = () => {
+  const handleNavigate = (page) => {
+    onNavigate(page);
     setIsOpen(false);
   };
 
@@ -78,11 +82,17 @@ function Navbar() {
 
       <div className="sidebar-body" id="sidebar-menu">
         <div className="sidebar-sections">
-          <SidebarSection title="Menu" items={navItems} onNavigate={closeMenu} />
           <SidebarSection
+            activePage={activePage}
+            title="Menu"
+            items={navItems}
+            onNavigate={handleNavigate}
+          />
+          <SidebarSection
+            activePage={activePage}
             title="Management"
             items={managementItems}
-            onNavigate={closeMenu}
+            onNavigate={handleNavigate}
           />
         </div>
 
